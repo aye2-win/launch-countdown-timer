@@ -1,0 +1,135 @@
+/* reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* colors */
+:root {
+  --grayish-blue: hsl(237, 18%, 59%);
+  --soft-red: hsl(345, 95%, 68%);
+  --white: hsl(0, 0%, 100%);
+  --dark-blue: hsl(236, 21%, 26%);
+  --very-dark-blue: hsl(235, 16%, 14%);
+  --black-blue: hsl(234, 17%, 12%);
+}
+
+/* body */
+body {
+  font-family: 'Red Hat Text', sans-serif;
+  background: var(--black-blue) url('./images/bg-stars.svg') no-repeat center top;
+  background-size: cover;
+  color: var(--white);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* container */
+.container {
+  text-align: center;
+  padding: 2rem;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+h1 {
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  font-size: 1rem;
+  margin-bottom: 3rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+/* countdown */
+.countdown {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.time-box {
+  text-align: center;
+}
+
+.time {
+  background: var(--dark-blue);
+  width: 80px;
+  height: 80px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 8px 0 var(--very-dark-blue);
+}
+
+.time span {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--soft-red);
+}
+
+.time-box p {
+  margin-top: 1rem;
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  color: var(--grayish-blue);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/* footer */
+footer {
+  width: 100%;
+  padding: 4rem 0 2rem;
+  background: url('./images/pattern-hills.svg') no-repeat bottom center;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin-top: auto;
+}
+
+/* social */
+footer .social {
+  display: flex;
+  gap: 2rem;
+}
+
+footer .social img {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  transition: filter 0.3s;
+  filter: brightness(0) invert(1); /* white default */
+}
+
+/* hover */
+footer .social img:hover {
+  filter: brightness(0) saturate(100%) invert(37%) sepia(86%) saturate(6000%) hue-rotate(334deg) brightness(100%) contrast(101%);
+}
+
+/* desktop */
+@media (min-width: 768px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .time {
+    width: 120px;
+    height: 120px;
+  }
+
+  .time span {
+    font-size: 3rem;
+  }
+
+  footer .social img {
+    width: 32px;
+    height: 32px;
+  }
+}
